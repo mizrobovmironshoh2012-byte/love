@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+:root {
+  --bg: #180d20;
+  --pink: #ff7fa8;
+  --light-pink: #ffd5e2;
+  --text: #fff7fa;
+  --muted: #c9aeba;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 18px;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #55213f 0%, transparent 48%),
+    linear-gradient(145deg, #120b1b 0%, #261126 52%, #130b1b 100%);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 560px;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.love-card {
+  position: relative;
+  padding: 54px 48px 42px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 230, .2);
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(16px);
+}
+
+.love-card::before,
+.love-card::after {
+  content: '';
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 155, 190, .12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.love-card::before {
+  top: -125px;
+  left: -100px;
+}
+
+.love-card::after {
+  right: -130px;
+  bottom: -135px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--light-pink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.eyebrow__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 14px var(--pink);
+}
+
+.heart-wrap {
+  width: 150px;
+  height: 130px;
+  margin: 28px auto 14px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.heart {
+  position: absolute;
+  line-height: 1;
+  filter: drop-shadow(0 12px 25px rgba(255, 65, 130, .3));
+}
+
+.heart--back {
+  color: rgba(255, 127, 168, .22);
+  font-size: 112px;
+  transform: rotate(-16deg) translate(-13px, 3px);
+}
+
+.heart--main {
+  color: #ff6f9e;
+  font-size: 94px;
+  text-shadow: 0 0 35px rgba(255, 111, 158, .55);
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.spark {
+  position: absolute;
+  color: #ffe0eb;
+  text-shadow: 0 0 12px #ff8bb1;
+}
+
+.spark--one {
+  top: 12px;
+  right: 13px;
+  font-size: 24px;
+}
+
+.spark--two {
+  bottom: 14px;
+  left: 12px;
+  font-size: 20px;
+}
+
+.intro {
+  margin: 12px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(48px, 9vw, 68px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+h1 em {
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.message {
+  max-width: 390px;
+  margin: 22px auto 0;
+  color: #e7d5df;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.card-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 30px auto 19px;
+  color: var(--pink);
+}
+
+.card-line span {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 159, 190, .65));
+}
+
+.card-line span:last-child {
+  transform: rotate(180deg);
+}
+
+.card-line b {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.signature {
+  margin: 0;
+  color: var(--light-pink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.footer-note {
+  margin: 28px 0 0;
+  color: rgba(230, 202, 216, .55);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.bottom-note {
+  margin: 23px 0 0;
+  color: rgba(255, 213, 226, .55);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.glow {
+  position: fixed;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .22;
+  pointer-events: none;
+}
+
+.glow--one {
+  top: 5%;
+  left: -140px;
+  background: #e83d83;
+}
+
+.glow--two {
+  right: -150px;
+  bottom: 0;
+  background: #7738a1;
+}
+
+.floating-hearts span {
+  position: fixed;
+  z-index: 1;
+  bottom: -40px;
+  color: rgba(255, 143, 179, .3);
+  font-size: 22px;
+  animation: float-up 13s linear infinite;
+  pointer-events: none;
+}
+
+.floating-hearts span:nth-child(1) { left: 12%; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { left: 31%; animation-delay: 4s; font-size: 16px; }
+.floating-hearts span:nth-child(3) { left: 70%; animation-delay: 7s; font-size: 27px; }
+.floating-hearts span:nth-child(4) { left: 87%; animation-delay: 2s; }
+.floating-hearts span:nth-child(5) { left: 53%; animation-delay: 10s; font-size: 15px; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.1); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.07); }
+  50% { transform: scale(1); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: .7; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+/* Planshet */
+@media (max-width: 768px) {
+  body { padding: 22px 16px; }
+  .love-card { padding: 46px 34px 36px; }
+}
+
+/* Telefon */
+@media (max-width: 480px) {
+  body {
+    padding: 18px 14px;
+    min-height: 100svh;
+  }
+
+  .love-card {
+    padding: 39px 22px 31px;
+    border-radius: 24px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.4px;
+  }
+
+  .heart-wrap {
+    width: 125px;
+    height: 112px;
+    margin-top: 23px;
+  }
+
+  .heart--back { font-size: 94px; }
+  .heart--main { font-size: 79px; }
+
+  h1 {
+    font-size: clamp(43px, 12vw, 56px);
+    letter-spacing: -1.5px;
+  }
+
+  .message {
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .card-line { margin-top: 24px; }
+  .footer-note { margin-top: 23px; }
+  .bottom-note { font-size: 8px; letter-spacing: 2px; }
+}
+
+/* Juda kichik ekranlar */
+@media (max-width: 350px) {
+  .love-card { padding: 32px 16px 27px; }
+  h1 { font-size: 40px; }
+  .message { font-size: 13px; }
+}
